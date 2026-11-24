@@ -16,6 +16,10 @@ Each category contains both **conventions** (what to do and why) and **code know
 
 The guide lives in the user's home directory, inside `~/.claude/`, so that Claude Code loads it as persistent knowledge across projects. I need you to improve it.
 
+## Markdown
+
+Inside a .md file, never break a line inside the same item. Every paragraph, bullet, numbered item, heading, blockquote and table row must be one continuous line, however long it gets. Never wrap at a fixed width, never split a sentence across lines, and never start a continuation line with spaces. Use a new line only to start a new item (blank line between paragraphs, one line per list item). Code blocks and text where the line breaks are the content (poems, addresses) are the only exceptions.
+
 ## 1. Terminology (read first, avoid mixing names)
 
 These names are used consistently throughout the prompt and the generated guide.
