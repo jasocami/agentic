@@ -1,5 +1,5 @@
 ---
-name: virtualization
+name: venv-uv
 description: Manage Python execution, dependencies, and containers across Docker and host environments. Auto-invoke whenever running Python, uv, make, or Docker commands, managing dependencies, or setting up virtual environments outside Docker.
 ---
 
@@ -21,14 +21,14 @@ Follow these rules whenever executing code, managing Python dependencies, or int
 
 When you need to run `uv` or Python tools on the host outside Docker:
 
-- **Centralized environments only:** All `uv` virtual environments live in `~/.uv-venvs/` (`$UV_VENVS_ROOT`). **Never** create a local `.venv` folder inside a project directory (if you see an old `backend/.venv` or `.venv`, ignore it—do not recreate or use it).
-- **Use the pre-installed shell helpers:** Use the existing shell functions defined in `~/.bash_aliases` / `~/.bashrc`. **Do not edit or redefine these functions**, as they are already configured and working on the host:
+- **Centralized environments only:** All `uv` virtual environments live in `~/.uv-venvs/` (`$UV_VENVS_ROOT`). **Never** create a local `.venv` folder inside a project directory (if you see an old local `.venv`, ignore it—do not recreate or use it).
+- **Use the shell helpers:** Use the functions below, defined in `~/.bash_aliases` or `~/.bashrc`. Check that they exist first (`type uv-venv uv-activate uv-deactivate`, after sourcing those files). If any is missing, stop and point the developer to the gist in the note below. **Do not edit or redefine these functions.**
   - **Create:** `uv-venv <name> [uv venv options]` (e.g., `uv-venv myapp --python 3.12`) — creates `~/.uv-venvs/<name>`.
   - **Activate:** `uv-activate <name>` — activates the environment and exports `UV_PROJECT_ENVIRONMENT="$VIRTUAL_ENV"` so `uv add`, `uv sync`, and `uv run` target `~/.uv-venvs/<name>` without creating a local `.venv`.
   - **Deactivate:** `uv-deactivate` — deactivates the environment and unsets `UV_PROJECT_ENVIRONMENT`. *(Never use plain `deactivate`, which leaves `UV_PROJECT_ENVIRONMENT` set.)*
 
 > **Note for human developers:** If you are setting up a new machine and do not yet have `uv-venv`, `uv-activate`, and `uv-deactivate` installed in your `~/.bash_aliases` or `~/.bashrc`, you can copy them from:
-> https://gist.github.com/jasocami/2939b33dfbcff129692325cb2e292834#file-bashrs_loadenv_pyenv
+> https://gist.github.com/jasocami/2939b33dfbcff129692325cb2e292834#file-bashrc_uv
 
 ### Executing Host `uv` Commands Safely in Subshells
 

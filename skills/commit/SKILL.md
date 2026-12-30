@@ -10,7 +10,7 @@ Use this skill whenever the user invokes `commit` or asks to commit local change
 ## Core Safety Rules
 
 - **No AI attribution:** Never add a `Co-Authored-By: Claude` trailer (or any AI attribution) to commit messages.
-- **Never push to protected branches:** Never push directly to `main`, `develop`, or any `release/*` branch.
+- **Never push to protected branches:** Never push directly to `main`, `master`, `develop`, or any `release/*` branch.
 - **Use the correct Git identity:** Do not alter global Git `user.name` or `user.email` settings unless explicitly instructed.
 - **Tags are opt-in only:** Never create or push Git tags unless the user explicitly mentions tagging. If requested, list existing tags (`git tag --sort=-creatordate | head -n 10`), inspect project conventions, and ask the user which tag to apply before executing.
 
@@ -33,7 +33,7 @@ Use this skill whenever the user invokes `commit` or asks to commit local change
 
 Check the current branch name from `git branch --show-current`:
 
-- **If on a protected branch (`main`, `develop`, or `release/*`):**
+- **If on a protected branch (`main`, `master`, `develop`, or `release/*`):**
   1. Do not commit directly to this branch.
   2. Propose a new working branch following project conventions (or `<type>/<short-kebab-summary>` if none exist) and ask for approval before creating it:
      ```
@@ -60,6 +60,7 @@ Check the current branch name from `git branch --show-current`:
    - Files fixing a single bug together
    - Related configuration changes
    - Test files paired with their corresponding implementation files
+   - Documentation updates caused by a code change go in the same commit as that code, not in a separate `docs` commit
    - Isolated refactoring separate from feature or fix work
 3. **Overview:** If there is more than one group, display a numbered summary list of all planned commit groups so the user has a quick overview before reviewing them one by one.
 
@@ -112,5 +113,5 @@ Once all changes are committed, ask:
 All changes committed. Would you like to push `<branch-name>` to origin?
 ```
 
-- Only push if the user confirms (`yes`), and never push to `main`, `develop`, or `release/*`.
+- Only push if the user confirms (`yes`), and never push to `main`, `master`, `develop`, or `release/*`.
 - If the user explicitly asked to apply a release tag, show existing tags (`git tag --sort=-creatordate | head -n 10`), confirm the exact tag name with the user, and push only that tag after approval.
