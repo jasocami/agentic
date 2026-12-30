@@ -14,19 +14,21 @@ Use this skill whenever the user asks to create a PR, update a PR description, r
   - Never run `gh pr merge` (with or without `--auto`).
   - Never call GitHub merge APIs or equivalent CLI commands.
   - Never push a locally resolved merge or fast-forward merge directly to a PR's base branch.
-- **Never push to protected branches:** Never push directly to `main`, `develop`, or any `release/*` branch unless explicitly instructed for a dedicated release workflow step approved by the user.
+- **Never push to protected branches:** Never push directly to `main`, `master`, `develop`, or any `release/*` branch unless explicitly instructed for a dedicated release workflow step approved by the user.
 - **Use the correct Git identity:** Do not modify global Git identity settings unnecessarily.
 
 ## Workflow 1: Creating or Updating a Pull Request
 
 1. **Inspect Context & Conventions:**
-   - Check `CLAUDE.md`, `AGENTS.md`, `.claude/CLAUDE.md`, and `.github/pull_request_template.md` (if present).
+   - Check `CLAUDE.md`, `AGENTS.md`, and `.claude/CLAUDE.md` (if present).
+   - Look for a PR template in the project you're working on: `pull_request_template.md` (any letter case) in `.github/`, the repository root or `docs/`, or a `PULL_REQUEST_TEMPLATE/` folder in one of those places. If the folder holds several templates, ask the user which one to use.
+   - If the project has no template, use this skill's [default template](assets/pull_request_template.md). Read it from the skill folder and don't copy it into the project. To see its HTML comments, open the file's source, not the Markdown preview.
    - Verify the current branch (`git branch --show-current`), unpushed commits (`git status`), and commit history against the target base branch (`git log <base>..HEAD --oneline` and `git diff <base>...HEAD --stat`).
 2. **Verify Branch Safety:**
-   - Ensure the head branch is a working branch and **not** `main`, `develop`, or `release/*`.
+   - Ensure the head branch is a working branch and **not** `main`, `master`, `develop`, or `release/*`.
    - If unpushed local commits exist on the working branch, ask the user for approval before pushing the working branch to `origin`.
 3. **Draft & Approve PR Details:**
-   - Show the user the target base branch, head branch, PR title, and full PR body (matching any repository PR template, stripped of any AI attribution) and ask for approval before running `gh pr create` or `gh pr edit`:
+   - Show the user the target base branch, head branch, PR title, and full PR body (following the project's template or the default one, without HTML comments, unused sections or AI attribution) and ask for approval before running `gh pr create` or `gh pr edit`:
      ```
      # Pull Request Proposal
      - Base: `<base-branch>` <- Head: `<head-branch>`

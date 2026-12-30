@@ -70,15 +70,18 @@ Treat the following requirements as operational rules across projects. Follow pr
 
 These rules apply when Claude can run git, for example in Claude Code. In a chat project they do nothing.
 
-Rules for commiting and pull requests are in the skills `manage-commit` and `pull-request`.
+Rules for committing and pull requests are in the skills `commit` and `pull-request`.
 
 ### 6.2 Environment & Installs
 
 Rules for `uv`, `pyenv`, `docker` virtualization are in the skill `venv-uv`.
 
+**Dependencies and third-party sources (very important, all projects):** Give priority to official repositories, official libraries and sources known to be secure. Anything else needs my explicit approval before you install, download or run it, including temporary tools. In the request, say where it comes from, why you chose it, and what your vulnerability check found.
+
 ### 6.3 Documentation & Conventions
 
 - **Update documentation in the same change:** Every feature or fix must update the documentation it affects within the same change and PR. Identify documentation updates in the implementation plan.
+- **Write documentation with the human-writing skill:** Use the `human-writing:human-writing` skill whenever you write or edit documentation in any project, such as README files, `docs/`, CLAUDE.md and other guides. This includes small doc edits made as part of a code change. Code comments and docstrings are not included.
 - **Keep content in the right place**: The docs/ directory is for explaining how the system works. Track to-do lists, known bugs, and technical debt in an Artifact instead of treating documentation as a task tracker.
 - **Respect language conventions:** Follow each folder's established language convention, such as English-only documentation. Do not introduce inconsistent languages.
 - **Maximum line length: 120 characters:** Keep code, comments, and docstrings within 120 characters across backend and frontend code. Follow existing tooling for enforcement and use sensible exceptions only when unavoidable.
