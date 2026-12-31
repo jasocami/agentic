@@ -1,3 +1,8 @@
+# @vue/test-utils > js-beautify brings glob and minimatch releases with known vulnerabilities.
+# Remove these overrides when `make web/audit` passes without them.
+overrides:
+  glob: "^15.0.14"
+  "editorconfig>minimatch": "^11.0.8"
 # @parcel/watcher ships prebuilt binaries, so its install script is not needed.
 allowBuilds:
   "@parcel/watcher": false
