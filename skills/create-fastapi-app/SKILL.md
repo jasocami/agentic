@@ -1,6 +1,6 @@
 ---
 name: create-fastapi-app
-description: Adds one app (feature module) to an existing FastAPI project laid out as config/, apps/ and core/, with model, schemas, services, router, API examples, tests, migration and wiring. Use when the user asks to add a resource, entity, module, endpoint group or CRUD to the backend, such as "add invoices to the API", even if they don't say "app". Not for creating a new project (create-fastapi-project) or for changing an app that exists (change-feature).
+description: Adds one app (feature module) to an existing FastAPI project laid out as config/, apps/ and core/, with model, schemas, services, router, API examples, tests, migration and wiring. Use when the user asks to add a resource, entity, module, endpoint group or CRUD to the backend, such as "add invoices to the API", even if they don't say "app". Not for creating a new project (create-fastapi-project) or for changing an app that exists (change-project-feature).
 ---
 
 # Create a FastAPI app
@@ -16,7 +16,7 @@ Reuse answers a calling skill already has. Otherwise ask for what is missing:
 3. **Other fields** besides `name`, with which are required, unique or choices.
 4. **Who can use it**, only if the project has login (`apps/accounts/` exists): staff only, every signed-in user sharing the rows, or each user with their own rows. With a page in the frontend, this is the same answer as who can see the page.
 
-If `apps/<app>/` exists, stop and say so: adding to it is a `change-feature` job. Show the user the files you will create and the shared files you will touch, and wait for approval unless a calling skill already has it.
+If `apps/<app>/` exists, stop and say so: adding to it is a `change-project-feature` job. Show the user the files you will create and the shared files you will touch, and wait for approval unless a calling skill already has it.
 
 The endpoints are always `/api/<app>/<resources>`, such as `/api/masterdata/categories`, also when the app and the resource share a name. The table is `<app>_<model>`.
 

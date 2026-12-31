@@ -5,7 +5,7 @@ description: Creates a ready-to-run Vue 3 frontend with TypeScript, Vite, Vuetif
 
 # Create a Vue project
 
-Creates the frontend only: tooling, layout, router, shared components, API client and the test setup. It has one placeholder home page and no login. `create-vuejs-app` adds features and `add-accounts` adds login.
+Creates the frontend only: tooling, layout, router, shared components, API client and the test setup. It has one placeholder home page and no login. `create-vuejs-app` adds features and `add-project-login` adds login.
 
 In the commands below, `<skill-dir>` is the folder that holds this skill's `SKILL.md`.
 

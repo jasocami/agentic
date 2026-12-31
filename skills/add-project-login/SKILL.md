@@ -1,9 +1,9 @@
 ---
-name: add-accounts
-description: Adds users and login to a web project - registration, login, JWT access and rotating refresh tokens, password change, profile, staff user management and permission dependencies, in the backend, the frontend or both. Use when the user wants authentication, sign up, sign in, user accounts, sessions, roles for staff or protected pages, even if they only say "people should log in". Not for projects that already have an accounts app (use change-feature).
+name: add-project-login
+description: Adds users and login to a web project's code - registration, login, JWT access and rotating refresh tokens, password change, profile, staff user management and permission dependencies, in the backend, the frontend or both. Use when the user wants authentication, sign up, sign in, user accounts, sessions, roles for staff or protected pages, even if they only say "people should log in". Not for projects that already have an accounts app (use change-project-feature), or for accounts on a server, hosting provider or third-party service.
 ---
 
-# Add accounts
+# Add project login
 
 What gets built, whatever the stack, is in `references/contract.md`. Read it first.
 
@@ -13,7 +13,7 @@ Reuse answers a calling skill already has. Otherwise ask, in one message:
 
 1. **Sides:** backend, frontend or both. Look at the project and confirm.
 2. **Variations:** does this project need anything different from the contract? Extra user fields, no public registration, other roles, other token lifetimes. Apply only what the user describes.
-3. **Existing data**, if the project already has apps: does their data belong to users? If so, those apps need an `owner_id` and a filter on every query, which is a `change-feature` job after this one. Say that until then their routes stay open.
+3. **Existing data**, if the project already has apps: does their data belong to users? If so, those apps need an `owner_id` and a filter on every query, which is a `change-project-feature` job after this one. Say that until then their routes stay open.
 
 If `apps/accounts/` or `src/features/accounts/` exists on a side, stop for that side and say so. Show the files you will create, the shared files you will touch and the packages you will add, and wait for approval unless a calling skill already has it.
 

@@ -1,6 +1,6 @@
 # Vue frontend
 
-In the commands below, `<skill-dir>` is the folder that holds the `add-accounts` `SKILL.md`.
+In the commands below, `<skill-dir>` is the folder that holds the `add-project-login` `SKILL.md`.
 
 `<dir>` is where `package.json` lives, `frontend` or `.`. Run from the project root.
 
