@@ -5,7 +5,7 @@ description: Creates a ready-to-run FastAPI backend with SQLAlchemy, Alembic, Po
 
 # Create a FastAPI project
 
-Creates the backend only: structure, shared code, tooling, Docker and the test setup. It has no apps and no login. `create-fastapi-app` adds apps and `add-accounts` adds login.
+Creates the backend only: structure, shared code, tooling, Docker and the test setup. It has no apps and no login. `create-fastapi-app` adds apps and `add-project-login` adds login.
 
 In the commands below, `<skill-dir>` is the folder that holds this skill's `SKILL.md`.
 

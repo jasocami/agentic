@@ -46,8 +46,8 @@ A backend or a frontend on its own works too.
 | [create-vuejs-project](skills/create-vuejs-project/SKILL.md) | Creates a Vue and Vuetify frontend |
 | [create-fastapi-app](skills/create-fastapi-app/SKILL.md) | Adds one app to the backend, with its endpoints under `/api/<app>/<resources>` |
 | [create-vuejs-app](skills/create-vuejs-app/SKILL.md) | Adds one feature to the frontend and asks where it goes in the menu and who can see it |
-| [add-accounts](skills/add-accounts/SKILL.md) | Adds users and login to the backend, the frontend or both |
-| [change-feature](skills/change-feature/SKILL.md) | Changes something that exists, through database, API, tests, UI and docs |
+| [add-project-login](skills/add-project-login/SKILL.md) | Adds users and login to the backend, the frontend or both |
+| [change-project-feature](skills/change-project-feature/SKILL.md) | Changes something that exists, through database, API, tests, UI and docs |
 
 ### Database
 
@@ -115,6 +115,7 @@ Then describe what you want, or call a skill by name. In Claude Code that looks 
 
 ## Also in this repo
 
+- [skill-structure.md](skill-structure.md): how a skill is laid out here, and how templates and placeholders work.
 - [instructions/global.md](instructions/global.md): the engineering rules I give my agent in every project.
 - [prompt.md](prompt.md): a prompt for writing a documentation guide for AI agents. (in progress)
 

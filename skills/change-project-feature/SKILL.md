@@ -1,9 +1,9 @@
 ---
-name: change-feature
-description: Changes a feature that already exists, through every layer it touches - database, migration, API, tests, UI and docs. Use when the user asks to add, rename, remove or change a field, rule, endpoint, column, form or behavior of something the project already has, such as "add a due date to invoices", even if they only mention one layer. Not for a new module (create-fastapi-app, create-vuejs-app).
+name: change-project-feature
+description: Changes a feature that already exists in a web project's code, through every layer it touches - database, migration, API, tests, UI and docs. Use when the user asks to add, rename, remove or change a field, rule, endpoint, column, form or behavior of something the project already has, such as "add a due date to invoices", even if they only mention one layer. Not for a new module (create-fastapi-app, create-vuejs-app).
 ---
 
-# Change a feature
+# Change a project feature
 
 The risk in a change is the layer that gets forgotten, so follow the feature through all of them before editing.
 

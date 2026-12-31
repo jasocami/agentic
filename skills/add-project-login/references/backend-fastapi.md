@@ -1,6 +1,6 @@
 # FastAPI backend
 
-In the commands below, `<skill-dir>` is the folder that holds the `add-accounts` `SKILL.md`.
+In the commands below, `<skill-dir>` is the folder that holds the `add-project-login` `SKILL.md`.
 
 `<dir>` is where `config/` and `apps/` live, `backend` or `.`. Run from the project root.
 

@@ -1,6 +1,6 @@
 ---
 name: create-vuejs-app
-description: Adds one feature (pages, components, API calls, types, route, menu entry and tests) to an existing Vue and Vuetify project with src/features/. Use when the user asks to add a page, screen, view, section or UI for something in the frontend, such as "add an invoices page", even if they don't say "feature". Not for creating a new project (create-vuejs-project) or for changing a feature that exists (change-feature).
+description: Adds one feature (pages, components, API calls, types, route, menu entry and tests) to an existing Vue and Vuetify project with src/features/. Use when the user asks to add a page, screen, view, section or UI for something in the frontend, such as "add an invoices page", even if they don't say "feature". Not for creating a new project (create-vuejs-project) or for changing a feature that exists (change-project-feature).
 ---
 
 # Create a Vue feature
@@ -18,7 +18,7 @@ Reuse answers a calling skill already has. Otherwise ask for what is missing:
     - At which position. The default is before Admin, or last inside a group.
 4. **Who can see it**, only if the project has login: every signed-in user, or staff only. Ask wherever the page sits. Inside Admin, suggest staff only.
 
-If `src/features/<app>/` exists, stop and say so: adding to it is a `change-feature` job. Show the user the files you will create and the shared files you will touch, and wait for approval unless a calling skill already has it.
+If `src/features/<app>/` exists, stop and say so: adding to it is a `change-project-feature` job. Show the user the files you will create and the shared files you will touch, and wait for approval unless a calling skill already has it.
 
 ## The CRUD template
 
