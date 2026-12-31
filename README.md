@@ -117,7 +117,6 @@ Then describe what you want, or call a skill by name. In Claude Code that looks 
 
 - [skill-structure.md](skill-structure.md): how a skill is laid out here, and how templates and placeholders work.
 - [instructions/global.md](instructions/global.md): the engineering rules I give my agent in every project.
-- [prompt.md](prompt.md): a prompt for writing a documentation guide for AI agents. (in progress)
 
 ## License
 
