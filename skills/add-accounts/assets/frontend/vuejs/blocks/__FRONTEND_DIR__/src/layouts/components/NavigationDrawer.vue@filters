@@ -1,0 +1,2 @@
+const authStore = useAuthStore()
+filters.push((item) => !item.staffOnly || authStore.isStaff)

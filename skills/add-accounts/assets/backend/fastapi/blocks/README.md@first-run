@@ -1,0 +1,1 @@
+1. In `__BACKEND_DIR__/.env`, also set `JWT_SECRET_KEY` to a random value and choose the `ADMIN_*` values. The API creates that staff user when it starts.

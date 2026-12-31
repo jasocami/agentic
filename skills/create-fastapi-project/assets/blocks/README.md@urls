@@ -1,0 +1,5 @@
+| http://localhost:8000/api/health | Backend health check |
+| http://localhost:8000/api | Base URL of the API |
+| http://localhost:8000/docs | Interactive API docs (Swagger UI) |
+| http://localhost:8000/redoc | API docs (ReDoc) |
+| http://localhost:5051 | Adminer, a database web UI |

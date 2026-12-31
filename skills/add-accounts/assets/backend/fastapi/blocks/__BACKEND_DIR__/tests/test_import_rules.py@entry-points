@@ -1,0 +1,1 @@
+ENTRY_POINTS.add("apps.accounts.create_superuser")

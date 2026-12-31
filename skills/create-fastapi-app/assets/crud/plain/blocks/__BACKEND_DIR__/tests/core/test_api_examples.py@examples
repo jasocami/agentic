@@ -1,0 +1,4 @@
+(__APP___examples.__ONE_CONST___CREATE, __APP___schemas.__MODEL__Create, False),
+(__APP___examples.__ONE_CONST___UPDATE, __APP___schemas.__MODEL__Update, False),
+(__APP___examples.__ONE_CONST___READ, __APP___schemas.__MODEL__Read, False),
+(__APP___examples.__ONE_CONST___LIST, __APP___schemas.__MODEL__Read, True),

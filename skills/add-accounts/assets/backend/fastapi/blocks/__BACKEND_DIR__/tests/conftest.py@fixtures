@@ -1,0 +1,43 @@
+@pytest.fixture
+def staff_user(db: Session) -> User:
+    return services.ensure_superuser(db, email="staff@example.com", password=PASSWORD, name="Staff")
+
+
+@pytest.fixture
+def make_user(db: Session) -> Callable[..., User]:
+    counter = itertools.count(1)  # a new counter for each test, because fixtures are per test
+
+    def _make(**overrides: Any) -> User:
+        n = next(counter)
+        data: dict[str, Any] = {
+            "email": f"user{n}@example.com",
+            "password": PASSWORD,
+            "repeat_password": PASSWORD,
+            "first_name": f"User{n}",
+            "last_name": "Test",
+        }
+        data.update(overrides)
+        return services.create_user(db, UserCreate.model_validate(data))
+
+    return _make
+
+
+@pytest.fixture
+def login(client: TestClient) -> Callable[[User], dict[str, Any]]:
+    # login(user) logs in through the real endpoint and returns the response body.
+    def _login(user: User) -> dict[str, Any]:
+        response = client.post(app.url_path_for("auth-login"), json={"email": user.email, "password": PASSWORD})
+        assert response.status_code == status.HTTP_200_OK, response.text
+        return response.json()
+
+    return _login
+
+
+@pytest.fixture
+def token_for(login: Callable[[User], dict[str, Any]]) -> Callable[[User], str]:
+    def _token_for(user: User) -> str:
+        return login(user)["access_token"]
+
+    return _token_for
+
+

@@ -1,0 +1,2 @@
+from apps.__APP__ import examples as __APP___examples
+from apps.__APP__ import schemas as __APP___schemas

@@ -1,0 +1,8 @@
+if settings.admin_email and settings.admin_password:
+    with SessionLocal() as db:
+        ensure_superuser(
+            db=db,
+            email=str(settings.admin_email),
+            password=settings.admin_password.get_secret_value(),
+            name=settings.admin_name or "Admin",
+        )

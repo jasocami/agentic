@@ -1,0 +1,5 @@
+.PHONY: backend/createsuperuser
+
+backend/createsuperuser:
+	$(backend-run) python -m apps.accounts.create_superuser
+

@@ -1,0 +1,7 @@
+## Frontend code
+
+- `core/` and `shared/` import nothing from `features/`.
+- All requests go through `core/api/client.ts`. Do not call `fetch` anywhere else.
+- Code used by two features moves to `shared/`. Code used by one stays in that feature.
+- Interfaces go in `types/<name>.types.ts`, not inside a view or component.
+

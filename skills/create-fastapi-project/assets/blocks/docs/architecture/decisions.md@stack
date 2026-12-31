@@ -1,0 +1,1 @@
+- Backend: Python managed by uv, FastAPI, Pydantic, SQLAlchemy with sync sessions, Alembic, PostgreSQL with psycopg. Tests and linting: pytest, ruff and mypy.

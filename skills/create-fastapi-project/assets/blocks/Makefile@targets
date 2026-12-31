@@ -1,0 +1,64 @@
+.PHONY: db/up backend/up backend/dev backend/add backend/makemigrations backend/migrate backend/showmigrations
+.PHONY: backend/createapp backend/lint backend/fmt backend/typecheck backend/test backend/check
+
+# Backend: runs in Docker. Add host=1 to run on your machine with uv, in an activated environment.
+
+# Containers run as you, so the files they write are not owned by root.
+user-ids := $(shell id -u):$(shell id -g)
+backend-run = $(if $(host),cd __BACKEND_DIR__ && uv run,$(run-compose) run --rm --user $(user-ids) -e HOME=/tmp --entrypoint "" backend)
+
+# The database alone, for work on your machine.
+db/up:
+	$(run-compose) up -d --wait db
+
+backend/up:
+	$(run-compose) up backend
+
+# The API on your machine, with reload.
+backend/dev:
+	cd __BACKEND_DIR__ && uv run fastapi dev config/main.py
+
+# usage: make backend/add p="pyjwt"   or   p="--dev httpx". Rebuild the image afterwards.
+# The "base" stage is used, so this also works before uv.lock exists.
+backend/add:
+	@test -n "$(p)" || (echo 'usage: make backend/add p="package"' && exit 1)
+ifdef host
+	cd __BACKEND_DIR__ && uv add $(p)
+else
+	image=$$(docker build -q --target base __BACKEND_DIR__) && docker run --rm --user $(user-ids) -e HOME=/tmp \
+		-v "$(CURDIR)/__BACKEND_DIR__":/app $$image uv add --no-sync $(p)
+endif
+
+# usage: make backend/makemigrations m="create invoices"
+backend/makemigrations:
+	@test -n "$(m)" || (echo 'usage: make backend/makemigrations m="what changed"' && exit 1)
+	$(backend-run) alembic revision --autogenerate -m "$(m)"
+
+backend/migrate:
+	$(backend-run) alembic upgrade head
+
+backend/showmigrations:
+	$(backend-run) alembic current
+	$(backend-run) alembic history --verbose
+
+# usage: make backend/createapp name=invoices
+backend/createapp:
+	$(backend-run) sh scripts/startapp.sh $(name)
+
+backend/lint:
+	$(backend-run) ruff check .
+	$(backend-run) ruff format --check .
+
+backend/fmt:
+	$(backend-run) ruff format .
+	$(backend-run) ruff check . --fix
+	$(backend-run) ruff format .
+
+backend/typecheck:
+	$(backend-run) mypy .
+
+backend/test:
+	$(backend-run) pytest
+
+backend/check: backend/lint backend/typecheck backend/test
+

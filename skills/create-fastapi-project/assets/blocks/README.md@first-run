@@ -1,0 +1,1 @@
+1. Copy `__BACKEND_DIR__/.env.example` to `__BACKEND_DIR__/.env` and `infra/.db.env.example` to `infra/.db.env`, and set the passwords.

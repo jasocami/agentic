@@ -1,0 +1,9 @@
+name: __SLUG__
+
+services:
+  # [services]
+
+volumes:
+  # [volumes]
+
+# [top-level]

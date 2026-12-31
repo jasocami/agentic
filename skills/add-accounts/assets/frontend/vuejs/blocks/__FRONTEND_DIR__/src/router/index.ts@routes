@@ -1,0 +1,10 @@
+{ path: 'profile', name: 'profile', component: () => import('@/features/accounts/views/ProfileView.vue') },
+{
+  path: 'admin',
+  meta: { requiresStaff: true },
+  children: [
+    { path: '', redirect: { name: 'admin-users' } },
+    { path: 'users', name: 'admin-users', component: () => import('@/features/accounts/views/UsersView.vue') },
+    // [admin-routes]
+  ],
+},

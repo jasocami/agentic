@@ -1,0 +1,40 @@
+[project]
+name = "backend"
+version = "1.0.0"
+requires-python = ">=__PYTHON_VERSION__"
+dependencies = []
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+ignore = ["I001"]
+# Defaults stay on. These add to them.
+extend-select = [
+    "E",   # pycodestyle errors (PEP 8 style that matters)
+    "W",   # pycodestyle warnings (PEP 8: whitespace, line endings)
+    "F",   # pyflakes: unused imports and variables, undefined names
+    "I",   # import sorting, with the blank-line rule below
+    "B",   # bugbear: common bugs, such as mutable default arguments
+    "N",   # pep8-naming: class, function and variable names
+    "UP",  # pyupgrade: modern syntax for the target Python
+    "TID", # tidy imports: bans relative imports, so imports stay absolute from backend/
+]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Body", "fastapi.Header"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/versions/"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

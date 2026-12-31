@@ -1,0 +1,2 @@
+<v-btn icon="mdi-account" variant="text" aria-label="Profile" :to="{ name: 'profile' }" />
+<v-btn icon="mdi-logout" variant="text" aria-label="Log out" @click="handleLogout" />

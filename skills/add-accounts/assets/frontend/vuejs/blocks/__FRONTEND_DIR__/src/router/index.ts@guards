@@ -1,0 +1,18 @@
+router.beforeEach(async (to) => {
+  const authStore = useAuthStore()
+
+  if (authStore.isAuthenticated && !authStore.user) {
+    await authStore.fetchCurrentUser()
+  }
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    return { name: 'login' }
+  }
+  if (to.meta.requiresStaff && !authStore.isStaff) {
+    return { name: 'dashboard' }
+  }
+  if (to.meta.guestOnly && authStore.isAuthenticated) {
+    return { name: 'dashboard' }
+  }
+  return true
+})
+

@@ -1,0 +1,1 @@
+| `web` | built from `__FRONTEND_DIR__/Dockerfile` | 8080 | The Vite dev server, with packages in the `node_modules` volume. |

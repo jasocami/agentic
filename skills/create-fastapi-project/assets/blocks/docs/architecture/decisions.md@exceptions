@@ -1,0 +1,2 @@
+- Table names are prefixed with the app name.
+- The backend is laid out as `config/`, `apps/` and `core/`, not as a single package.

@@ -1,5 +1,5 @@
 ---
-name: pr
+name: pull-request
 description: Create, update, resolve conflicts on, and manage GitHub Pull Requests without AI attribution and without ever merging or pushing to protected base branches.
 ---
 

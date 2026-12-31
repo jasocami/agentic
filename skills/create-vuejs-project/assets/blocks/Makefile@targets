@@ -1,0 +1,35 @@
+.PHONY: web/up web/install web/audit web/lint web/fmt web/typecheck web/test web/build web/check
+
+# Frontend: runs in the web container, whose entrypoint is pnpm
+
+web/up:
+	$(run-compose) up web
+
+# Refreshes the node_modules volume after package.json changes. Build the image first.
+web/install:
+	$(run-compose) run --rm web install
+
+# Known vulnerabilities in the installed packages.
+web/audit:
+	$(run-compose) run --rm web audit
+
+# The package's lint script rewrites files, so the linters are called directly.
+web/lint:
+	$(run-compose) run --rm web exec oxlint .
+	$(run-compose) run --rm web exec eslint .
+
+web/fmt:
+	$(run-compose) run --rm web format
+	$(run-compose) run --rm web lint
+
+web/typecheck:
+	$(run-compose) run --rm web type-check
+
+web/test:
+	$(run-compose) run --rm web test:unit --run
+
+web/build:
+	$(run-compose) run --rm web build
+
+web/check: web/lint web/typecheck web/test
+
