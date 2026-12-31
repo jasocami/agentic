@@ -43,7 +43,7 @@ describe('api client', () => {
       .mockResolvedValueOnce(jsonResponse(401, { code: 'http_401', message: 'expired' }))
       .mockResolvedValueOnce(jsonResponse(200, { id: 1 }))
 
-    await expect(post('/items', { a: 1 })).resolves.toEqual({ id: 1 })
+    await expect(post('/invoices', { a: 1 })).resolves.toEqual({ id: 1 })
 
     expect(refresh).toHaveBeenCalledTimes(1)
     const retryHeaders = fetchMock.mock.calls[1]![1]!.headers as Headers

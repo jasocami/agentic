@@ -28,11 +28,19 @@ import type { MenuItem } from '@/layouts/types/menu.types'
 const MENU: MenuItem[] = [
   { title: 'Dashboard', icon: 'mdi-view-dashboard', route: 'dashboard' },
   // [menu]
+  // [admin-menu]
 ]
 
 const drawer = defineModel<boolean | null>({ required: true })
-// An entry is shown when every filter accepts it. A hidden group hides its children with it.
+// An entry is shown when every filter accepts it, and a group when it also has an entry to show.
 const filters: ((item: MenuItem) => boolean)[] = []
 // [filters]
-const items = computed(() => MENU.filter((item) => filters.every((accepts) => accepts(item))))
+const items = computed(() => visible(MENU))
+
+function visible(entries: MenuItem[]): MenuItem[] {
+  return entries
+    .filter((item) => filters.every((accepts) => accepts(item)))
+    .map((item) => (item.children ? { ...item, children: visible(item.children) } : item))
+    .filter((item) => !item.children || item.children.length > 0)
+}
 </script>

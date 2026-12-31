@@ -16,6 +16,8 @@ Reuse answers a calling skill already has. Otherwise ask for what is missing:
 1. **Project name**, if there is no project yet. From it: `SLUG` (lowercase with hyphens) and `TITLE` (as people write it).
 2. **Location.** If there is no `frontend/` folder, ask whether the frontend goes in `frontend/` or directly in the current folder. That is `FRONTEND_DIR`: `frontend` or `.`.
 
+If this skill creates the root files, check that the name is free first: `docker ps -a` and `docker volume ls`, each with `--filter label=com.docker.compose.project=<slug>`, must list nothing. Otherwise Compose would attach the new project to the other one's containers and database, so ask for another name.
+
 Never overwrite an existing file without asking. The copy script keeps existing files and lists them: tell the user which ones it kept and check that they still fit.
 
 ## Steps
@@ -42,7 +44,7 @@ Node is not needed on the user's machine. Everything runs in containers.
     sh <skill-dir>/scripts/add_dependencies.sh <dir> <node major> <pnpm version>
     ```
 
-5. Verify from the project root: `make build`, `make web/check`, then `make web/build`.
+5. Verify from the project root: `make build`, `make web/check`, `make web/audit`, then `make web/build`. Tell the user what `web/audit` reports, and ask before changing a version to fix it.
 
 `add_dependencies.sh` limits `typescript` and `sass-embedded`, with the reasons written there. When you run it, check whether those reasons still hold and tell the user if a limit can go.
 

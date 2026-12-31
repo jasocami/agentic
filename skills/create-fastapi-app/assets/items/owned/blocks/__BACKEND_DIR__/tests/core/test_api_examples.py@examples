@@ -1,4 +1,0 @@
-(items_examples.ITEM_CREATE, ItemCreate, False),
-(items_examples.ITEM_UPDATE, ItemUpdate, False),
-(items_examples.ITEM_READ, ItemRead, False),
-(items_examples.ITEM_LIST, ItemRead, True),

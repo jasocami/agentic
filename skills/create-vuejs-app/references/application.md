@@ -14,7 +14,7 @@ If the endpoint does not exist, add `api/<name>.dummy.ts` with rows shaped as th
 
 ## Components
 
-Use `BaseCard`, `BaseDialog`, `RowActions` and `ConfirmDeleteDialog` from `shared/`. Code a second feature needs moves to `shared/`. Admin pages go under the `admin` route with `staffOnly` menu entries, when the project has login.
+Use `BaseCard`, `BaseDialog`, `RowActions` and `ConfirmDeleteDialog` from `shared/`. Code a second feature needs moves to `shared/`. When the project has login, `SKILL.md` says how a page's place in the menu and who can see it are set.
 
 ## Forms beyond a name
 

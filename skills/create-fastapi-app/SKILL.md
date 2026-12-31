@@ -11,29 +11,39 @@ In the commands below, `<skill-dir>` is the folder that holds this skill's `SKIL
 
 Reuse answers a calling skill already has. Otherwise ask for what is missing:
 
-1. **App name:** lowercase with underscores.
-2. **Resources and fields**, with which are required, unique or choices.
-3. **Ownership**, only if the project has login (`apps/accounts/` exists): does each row belong to a user?
+1. **App name:** lowercase with underscores, such as `masterdata`.
+2. **Model name:** one row, in PascalCase, such as `Category`. Give the plural too if it is irregular.
+3. **Other fields** besides `name`, with which are required, unique or choices.
+4. **Who can use it**, only if the project has login (`apps/accounts/` exists): staff only, every signed-in user sharing the rows, or each user with their own rows. With a page in the frontend, this is the same answer as who can see the page.
 
-If `apps/<name>/` exists, stop and say so. Show the user the files you will create and the shared files you will touch, and wait for approval unless a calling skill already has it.
+If `apps/<app>/` exists, stop and say so: adding to it is a `change-feature` job. Show the user the files you will create and the shared files you will touch, and wait for approval unless a calling skill already has it.
 
-## The example app
+The endpoints are always `/api/<app>/<resources>`, such as `/api/masterdata/categories`, also when the app and the resource share a name. The table is `<app>_<model>`.
 
-`assets/items/` is a complete CRUD app. `plain` is without login, `owned` filters every row by its owner. Copy it as it is when the user wants the example, from the project root:
+## The CRUD template
+
+`assets/crud/` is a complete app with a `name` field: list, create, update, delete and tests. `scripts/crud.py` fills in the names. Run from the project root, with the variant and then `common`:
 
 ```bash
-python3 <skill-dir>/scripts/kit.py <skill-dir>/assets/items/<plain|owned> . --set BACKEND_DIR=<dir>
-python3 <skill-dir>/scripts/kit.py <skill-dir>/assets/items/common . --set BACKEND_DIR=<dir>
+python3 <skill-dir>/scripts/crud.py <skill-dir>/assets/crud/<variant> . <app> <Model> --set BACKEND_DIR=<dir>
+python3 <skill-dir>/scripts/crud.py <skill-dir>/assets/crud/common . <app> <Model> --set BACKEND_DIR=<dir>
 ```
 
-`<dir>` is where `config/` and `apps/` live, `backend` or `.`. For any other app, read the example and write yours the same way: do not copy it and then rename.
+| Project | Rows | Variants, in this order |
+| -- | -- | -- |
+| Without login | anyone | `plain` |
+| With login | owned by a user | `owned` |
+| With login | shared by signed-in users | `shared`, then `plain`. The files `shared` wrote are reported as kept, which is expected. |
+| With login | staff only | `staff`, then `plain`. The same applies. |
 
-## Steps for another app
+`<dir>` is where `config/` and `apps/` live, `backend` or `.`. Add `--plural <Plural>` for an irregular plural. An app that is not CRUD is written by hand, following the same layout.
 
-1. Read `references/application.md`, then the project's `docs/backend/` and one existing app. The project's conventions win over this skill.
-2. Create the files, with `make backend/createapp name=<name>` when the project has it: `__init__.py`, `models.py`, `schemas.py`, `router.py`, `services.py`, `examples.py`, plus optional files only when needed.
-3. Attach the app: router, tags, listeners and model imports in `config/main.py`; models in `alembic/env.py`; error classes in `core/api_exceptions.py`; examples in `tests/core/test_api_examples.py`. Insert above the `# [marker]` lines and leave the markers. Add only what is missing.
-4. Write tests in `tests/<name>/`.
+## Steps
+
+1. Read `references/application.md`, then the project's `docs/backend/` and one existing app, if there is one. The project's conventions win over this skill.
+2. Generate from the template. In a project whose layout differs, write the app by hand with the template as the reference.
+3. Add the other fields to the model, schemas, service, examples and tests. The template only has `name`.
+4. Check the wiring: router, tags and model imports in `config/main.py`; models in `alembic/env.py`; error classes in `core/api_exceptions.py`; examples in `tests/core/test_api_examples.py`. Insert above the `# [marker]` lines and leave the markers.
 5. Create the migration with the `db-migration` skill, unless a calling skill creates it later.
 6. Run `make backend/fmt` and `make backend/check`. The targets run in Docker and start the database themselves. Use `host=1` only when Docker can't do the job or the user asks, warn them first, and activate the project's Python environment so `uv` creates no local `.venv`.
 7. Update the docs that describe what changed: `docs/backend/application.md`, and `docs/product.md` in the users' words, replacing its starter text. When the frontend feature is added too, write that once.

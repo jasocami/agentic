@@ -1,0 +1,1 @@
+from apps.__APP__.router import router as __APP___router

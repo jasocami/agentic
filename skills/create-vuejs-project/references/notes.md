@@ -9,7 +9,7 @@ Shared files have comment markers. Other skills insert their lines above a marke
 | `src/main.ts` | `imports`, `setup` |
 | `src/router/index.ts` | `imports`, `public-routes`, `layout-meta`, `routes`, `guards` |
 | `src/layouts/components/AppBar.vue` | `app-bar-actions`, `imports`, `setup` |
-| `src/layouts/components/NavigationDrawer.vue` | `imports`, `menu`, `filters` |
+| `src/layouts/components/NavigationDrawer.vue` | `imports`, `menu`, `admin-menu`, `filters` |
 
 ## Common problems
 

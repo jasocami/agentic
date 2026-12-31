@@ -24,6 +24,6 @@ The routes are in `src/router/index.ts`, and the types of their `meta` flags are
 | `guestOnly: true` | Sends signed-in users to the dashboard. |
 | `requiresStaff: true` | Sends users who are not staff to the dashboard. |
 
-Child routes inherit `meta`, so pages under the layout and under `/admin` need no flags of their own. This only controls what the user sees: the backend checks the permissions.
+Child routes inherit `meta`, so pages under the layout and under `/admin` need no flags of their own. A page under `/admin` that every signed-in user may open sets `meta: { requiresStaff: false }`. This only controls what the user sees: the backend checks the permissions.
 
-A menu entry with `staffOnly: true` is shown to staff only.
+A menu entry with `staffOnly: true` is shown to staff only. Set it on each entry, not on the group: a group is shown when the user can see at least one of its entries.

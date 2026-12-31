@@ -3,3 +3,4 @@
 | [frontend/shared.md](frontend/shared.md) | Shared components, helpers and the layout. |
 | [frontend/api-and-routing.md](frontend/api-and-routing.md) | HTTP client, routes and the menu. |
 | [frontend/testing.md](frontend/testing.md) | Test layout and setup. |
+| [frontend/application.md](frontend/application.md) | What a feature contains and how to add one. |

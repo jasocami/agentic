@@ -17,6 +17,8 @@ Reuse answers a calling skill already has. Otherwise ask for what is missing:
 2. **Location.** If there is no `backend/` folder, ask whether the backend goes in `backend/` or directly in the current folder. That is `BACKEND_DIR`: `backend` or `.`.
 3. **Python environment** for running on their machine. The project runs in Docker, and this is the second option. Ask which environment it uses, and whether to use `~/.uv-venvs` with the `uv-venv`, `uv-activate` and `uv-deactivate` shell helpers. If yes, check they exist (`bash -ic 'type uv-venv uv-activate'`), stop if they don't, and never create a local `.venv`. If no, use what the user names.
 
+If this skill creates the root files, check that the name is free first: `docker ps -a` and `docker volume ls`, each with `--filter label=com.docker.compose.project=<slug>`, must list nothing. Otherwise Compose would attach the new project to the other one's containers and database, so ask for another name.
+
 Never overwrite an existing file without asking. The copy script keeps existing files and lists them: tell the user which ones it kept and check that they still fit.
 
 ## Steps

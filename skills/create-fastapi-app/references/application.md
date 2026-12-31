@@ -12,7 +12,7 @@
 
 `router.py` validates and calls `services.py`, which holds the rules and talks to `models.py`. Endpoints stay thin. Services raise `AppError` subclasses, so they stay independent of FastAPI, and each new error code is a subclass in `core/api_exceptions.py`.
 
-Every route sets `name` as `<prefix>-<action>`, a `summary`, a `response_model` (or `response_model=None` with 204) and the errors it can return through `error_responses`. An app with several resources declares a router per resource and includes them in one `router`.
+Every route sets a `name`, a `summary`, a `response_model` (or `response_model=None` with 204) and the errors it can return through `error_responses`. The app's `router` has the prefix `/<app>` and includes one router per resource, with the prefix `/<resources>`. Route names are `<app>-<resources>-<action>`.
 
 Uniqueness and similar rules live in the database as constraints. The service catches `IntegrityError`, rolls back and raises the matching error.
 

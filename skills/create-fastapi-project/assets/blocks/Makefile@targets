@@ -29,7 +29,7 @@ else
 		-v "$(CURDIR)/__BACKEND_DIR__":/app $$image uv add --no-sync $(p)
 endif
 
-# usage: make backend/makemigrations m="create items"
+# usage: make backend/makemigrations m="create invoices"
 backend/makemigrations:
 	@test -n "$(m)" || (echo 'usage: make backend/makemigrations m="what changed"' && exit 1)
 	$(backend-run) alembic revision --autogenerate -m "$(m)"
@@ -41,7 +41,7 @@ backend/showmigrations:
 	$(backend-run) alembic current
 	$(backend-run) alembic history --verbose
 
-# usage: make backend/createapp name=items
+# usage: make backend/createapp name=invoices
 backend/createapp:
 	$(backend-run) sh scripts/startapp.sh $(name)
 

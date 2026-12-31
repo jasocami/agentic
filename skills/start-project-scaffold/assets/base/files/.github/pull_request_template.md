@@ -1,6 +1,6 @@
 <!--
 Title: <type>(<optional scope>): <what the PR does>
-Example: feat(items): add the items endpoints
+Example: feat(invoices): add the invoice endpoints
 Delete these comments and any section or group that does not apply.
 -->
 

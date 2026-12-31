@@ -11,7 +11,7 @@ In the commands below, `<skill-dir>` is the folder that holds the `add-accounts`
       --set SLUG=<slug> --set TITLE="<title>" --set FRONTEND_DIR=<dir>
     ```
 
-    It adds `src/features/accounts/`, `router/types/router.types.ts`, the guard tests, `docs/frontend/accounts.md` and the wiring in `main.ts`, the router, the app bar and the menu. If it lists blocks it could not place, read the block in `assets/frontend/vuejs/blocks/` (the file name is `<path>@<marker>`) and put the same lines where they belong.
+    It adds `src/features/accounts/`, `router/types/router.types.ts`, the guard tests, `docs/frontend/accounts.md` and the wiring in `main.ts`, the router, the app bar and the menu. If it lists blocks it could not place, read the block in `assets/frontend/vuejs/blocks/` (the file name is `<path>@<marker>`) and put the same lines where they belong. Admin is the last menu entry: in a project without the `[admin-menu]` marker, add it at the end of `MENU`.
 
 2. No new packages are needed. The pages use the shared components of the template (`BaseCard`, `BaseDialog`, `ConfirmDeleteDialog`, `RowActions`, `BooleanIcon`, `core/api/resource.ts`). In a project without them, add equivalents or ask.
 

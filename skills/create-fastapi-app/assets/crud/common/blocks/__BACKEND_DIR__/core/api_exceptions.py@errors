@@ -1,0 +1,5 @@
+class __MODEL__NameExistsError(ConflictError):
+    error_code = "__ONE___name_exists"
+    message = "Another __ONE_LABEL__ already has this name."
+
+

@@ -3,7 +3,7 @@
 The checks use Python's ast module to read the imports in each file. They do not import the code.
 Imports inside functions count. Relative imports are ignored.
 Imports under "if TYPE_CHECKING:" are ignored: they never run, so they cannot create an import cycle.
-"from X import a" counts as an import of "X.a", so "from apps import items" is seen as "apps.items".
+"from X import a" counts as an import of "X.a", so "from apps import invoices" is seen as "apps.invoices".
 """
 
 import ast
@@ -55,7 +55,7 @@ def _imports(path: Path) -> set[str]:
 
 
 def _top(module: str) -> str:
-    """Return the top-level package of a module name: 'apps.items.models' -> 'apps'."""
+    """Return the top-level package of a module name: 'apps.invoices.models' -> 'apps'."""
     return module.split(".")[0]
 
 
@@ -65,7 +65,7 @@ def _under(module: str, prefix: str) -> bool:
 
 
 def _module_name(path: Path) -> str:
-    """Return the dotted module name of a file: backend/apps/items/models.py -> 'apps.items.models'."""
+    """Return the dotted module name of a file: backend/apps/invoices/models.py -> 'apps.invoices.models'."""
     return ".".join(path.relative_to(BACKEND).with_suffix("").parts)
 
 

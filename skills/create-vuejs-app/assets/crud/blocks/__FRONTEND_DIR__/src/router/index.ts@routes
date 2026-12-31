@@ -1,0 +1,5 @@
+{
+  path: '__MANY_SLUG__',
+  name: '__APP_SLUG__-__MANY_SLUG__',
+  component: () => import('@/features/__APP__/views/__MANY_PASCAL__View.vue'),
+},

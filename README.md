@@ -21,7 +21,7 @@ The skills use the open [Agent Skills](https://agentskills.io/specification) for
 
 ```text
 You:    I want to build a new app to track invoices. FastAPI and Vue, with login.
-Agent:  asks for the name, the folder and a few choices, shows a plan and waits for your approval.
+Agent:  asks for the name, the folder, your first model and a few choices, shows a plan and waits for your approval.
         Then it creates the project, runs the checks and tells you how to start it.
 ```
 
@@ -30,6 +30,7 @@ A new project is a repository that runs in Docker, with these parts:
 - **Backend:** FastAPI, SQLAlchemy, Alembic and PostgreSQL, with one error format, API examples checked by a test, import rules checked by a test, and pytest, ruff and mypy set up.
 - **Frontend:** Vue 3, TypeScript, Vite, Vuetify and Pinia, with a layout, shared components, an API client, Vitest, ESLint and Prettier.
 - **Login, if you choose it:** registration, sign in, short-lived access tokens with rotating refresh tokens, password change, profile and a staff page to manage users.
+- **Your first app, if you name one:** for example `masterdata` and `Category`, with a table, `/api/masterdata/categories`, a list page to add, edit and delete, and tests.
 - **Repository:** Makefile, Docker Compose with Adminer, a `docs/` folder with an index and rules, `AGENTS.md` and `CLAUDE.md`, Git hooks and a pull request template.
 
 A backend or a frontend on its own works too.
@@ -43,8 +44,8 @@ A backend or a frontend on its own works too.
 | [start-project-scaffold](skills/start-project-scaffold/SKILL.md) | Creates a whole new project and calls the skills it needs |
 | [create-fastapi-project](skills/create-fastapi-project/SKILL.md) | Creates a FastAPI backend |
 | [create-vuejs-project](skills/create-vuejs-project/SKILL.md) | Creates a Vue and Vuetify frontend |
-| [create-fastapi-app](skills/create-fastapi-app/SKILL.md) | Adds one module to the backend |
-| [create-vuejs-app](skills/create-vuejs-app/SKILL.md) | Adds one feature to the frontend |
+| [create-fastapi-app](skills/create-fastapi-app/SKILL.md) | Adds one app to the backend, with its endpoints under `/api/<app>/<resources>` |
+| [create-vuejs-app](skills/create-vuejs-app/SKILL.md) | Adds one feature to the frontend and asks where it goes in the menu and who can see it |
 | [add-accounts](skills/add-accounts/SKILL.md) | Adds users and login to the backend, the frontend or both |
 | [change-feature](skills/change-feature/SKILL.md) | Changes something that exists, through database, API, tests, UI and docs |
 
