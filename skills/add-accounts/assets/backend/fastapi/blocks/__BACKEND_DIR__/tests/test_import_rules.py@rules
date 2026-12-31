@@ -1,0 +1,7 @@
+def test_accounts_imports_no_other_app() -> None:
+    # Every app may use the permission dependencies of accounts, so accounts depending on one would be a cycle.
+    files = [p for p in _files(APPS / "accounts") if not _is_entry_point(p)]
+    violations = _find(files, lambda m: _top(m) == "apps" and not _under(m, "apps.accounts"))
+    assert not violations, "\n".join(violations)
+
+

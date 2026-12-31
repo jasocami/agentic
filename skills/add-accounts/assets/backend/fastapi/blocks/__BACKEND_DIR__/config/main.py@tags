@@ -1,0 +1,2 @@
+{"name": "Authentication", "description": "Login, token refresh, logout, and password changes."},
+{"name": "Accounts", "description": "User profile and staff user management."},

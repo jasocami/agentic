@@ -1,0 +1,1 @@
+| `make backend/createsuperuser` | Creates the staff user from the `ADMIN_*` variables, if it does not exist. |

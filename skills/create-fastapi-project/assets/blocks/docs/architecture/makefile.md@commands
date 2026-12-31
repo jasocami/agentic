@@ -1,0 +1,5 @@
+| `make backend/up` | Runs the API in Docker, with reload. |
+| `make backend/makemigrations m="..."`, `backend/migrate`, `backend/showmigrations`, `backend/createapp name=...` | Run in the `backend` container. Add `host=1` to run on your machine. |
+| `make backend/fmt`, `backend/lint`, `backend/typecheck`, `backend/test`, `backend/check` | The same. `backend/check` lints, type-checks and tests. |
+| `make backend/add p="..."` | Adds a dependency. Run `make build` afterwards. |
+| `make db/up`, `make backend/dev` | For work on your machine: the database alone, and the API with uv. |

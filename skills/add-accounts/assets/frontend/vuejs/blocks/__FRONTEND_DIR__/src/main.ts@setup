@@ -1,0 +1,10 @@
+
+const authStore = useAuthStore()
+configureSession({
+  getAccessToken: () => authStore.accessToken,
+  refresh: () => authStore.refreshSession(),
+  onExpired: () => {
+    authStore.clearSession()
+    void router.push({ name: 'login' })
+  },
+})

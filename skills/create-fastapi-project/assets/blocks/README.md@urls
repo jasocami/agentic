@@ -1,0 +1,3 @@
+| http://localhost:8000/api/health | Backend health check |
+| http://localhost:8000/docs | Interactive API docs |
+| http://localhost:5051 | Adminer, a database web UI |

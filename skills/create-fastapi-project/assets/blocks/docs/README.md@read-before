@@ -1,0 +1,2 @@
+| Change the backend | [backend/structure.md](backend/structure.md), [backend/api.md](backend/api.md) |
+| Change tables or migrations | [database/database.md](database/database.md), [database/migrations.md](database/migrations.md) |

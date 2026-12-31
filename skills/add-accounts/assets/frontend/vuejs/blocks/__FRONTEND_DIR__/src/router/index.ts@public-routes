@@ -1,0 +1,12 @@
+{
+  path: '/login',
+  name: 'login',
+  component: () => import('@/features/accounts/views/LoginView.vue'),
+  meta: { guestOnly: true },
+},
+{
+  path: '/register',
+  name: 'register',
+  component: () => import('@/features/accounts/views/RegisterView.vue'),
+  meta: { guestOnly: true },
+},

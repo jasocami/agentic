@@ -1,0 +1,3 @@
+| `backend` | built from `__BACKEND_DIR__/Dockerfile` | 8000 | The API. Waits for `db`, then applies migrations. |
+| `db` | `postgres` | 5432 | PostgreSQL, with data in the `pg_data` volume. Its users and databases are created when the volume is new. |
+| `adminer` | `adminer` | 5051 | Database web UI. Use `db` as the server. |

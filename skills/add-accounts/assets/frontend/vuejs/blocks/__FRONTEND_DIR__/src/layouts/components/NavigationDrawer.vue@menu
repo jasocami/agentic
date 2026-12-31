@@ -1,0 +1,6 @@
+{
+  title: 'Admin',
+  icon: 'mdi-shield-account',
+  staffOnly: true,
+  children: [{ title: 'Users', icon: 'mdi-account-group', route: 'admin-users' }],
+},

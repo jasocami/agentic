@@ -1,0 +1,48 @@
+.env
+.env.*
+.db.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Tool caches (ruff, mypy, pytest)
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Frontend (Vue, Vite, pnpm)
+node_modules/
+.pnpm-store/
+frontend/dist/
+*.local
+npm-debug.log*
+pnpm-debug.log*
+.vite/
+
+# Private data and docs (never public)
+private/
+
+# Docker (compose override for personal tweaks)
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Logs
+*.log

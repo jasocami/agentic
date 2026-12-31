@@ -1,0 +1,25 @@
+class EmailAlreadyExistsError(ConflictError):
+    error_code = "email_already_exists"
+    message = "An account with this email already exists."
+
+
+class InvalidCredentialsError(UnauthorizedError):
+    error_code = "invalid_credentials"
+    message = "Invalid email or password."
+
+
+class InactiveUserError(ForbiddenError):
+    error_code = "inactive_user"
+    message = "User account is inactive."
+
+
+class PasswordReuseError(BadRequestError):
+    error_code = "password_reuse"
+    message = "New password must be different from current password."
+
+
+class IncorrectPasswordError(BadRequestError):
+    error_code = "incorrect_password"
+    message = "Current password is incorrect."
+
+

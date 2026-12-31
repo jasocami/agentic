@@ -1,0 +1,2 @@
+import { configureSession } from '@/core/api/session'
+import { useAuthStore } from '@/features/accounts/stores/auth.store'

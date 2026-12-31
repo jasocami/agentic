@@ -1,0 +1,6 @@
+| [backend/setup.md](backend/setup.md) | uv and running the API without Docker. |
+| [backend/structure.md](backend/structure.md) | Folders, naming and import rules. |
+| [backend/api.md](backend/api.md) | Routing, errors, responses and API examples. |
+| [backend/testing.md](backend/testing.md) | Test layout, fixtures and the test database. |
+| [database/database.md](database/database.md) | Where data lives, naming and validation. |
+| [database/migrations.md](database/migrations.md) | Alembic. |

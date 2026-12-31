@@ -1,0 +1,5 @@
+class ItemNameExistsError(ConflictError):
+    error_code = "item_name_exists"
+    message = "An item with this name already exists."
+
+

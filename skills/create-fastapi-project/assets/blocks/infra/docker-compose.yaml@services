@@ -1,0 +1,53 @@
+backend:
+  build:
+    context: ../__BACKEND_DIR__/
+    dockerfile: Dockerfile
+    target: dev
+  env_file:
+    - ../__BACKEND_DIR__/.env
+  ports:
+    - "8000:8000"
+  volumes:
+    - type: bind
+      source: ../__BACKEND_DIR__/
+      target: /app/
+      read_only: false
+  depends_on:
+    db:
+      condition: service_healthy
+      required: true
+
+db:
+  image: postgres:__POSTGRES_VERSION__-alpine
+  restart: no
+  env_file:
+    - .db.env
+  ports:
+    - "5432:5432"
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${APP_DB_NAME}"]
+    interval: 5s
+    start_period: 10s
+    start_interval: 1s
+    timeout: 1s
+  volumes:
+    # PostgreSQL 18 and later keep the data in a versioned folder below this path.
+    - pg_data:/var/lib/postgresql
+  configs:
+    - source: init_sql
+      target: /docker-entrypoint-initdb.d/init.sql
+
+adminer:
+  image: adminer
+  restart: unless-stopped
+  environment:
+    ADMINER_DEFAULT_SERVER: db
+    ADMINER_PLUGINS: tables-filter edit-foreign dump-json
+    ADMINER_DESIGN: nette
+  ports:
+    - "5051:8080"
+  depends_on:
+    db:
+      condition: service_healthy
+      required: true
+

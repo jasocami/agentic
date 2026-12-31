@@ -1,0 +1,18 @@
+## Backend
+
+`__BACKEND_DIR__/.env`, read by `config/settings.py` and the `backend` service.
+
+| Variable | Meaning |
+| -- | -- |
+| `DATABASE_URL` | The application database. |
+| `TEST_DATABASE_URL` | The database for tests. It must differ from `DATABASE_URL`. |
+| `CORS_ORIGINS` | JSON list of origins that may call the API from a browser. |
+| `DEBUG` | Returns tracebacks on unhandled errors. Must be `false` in production. |
+| `DB_ECHO` | Logs every SQL statement. |
+
+The host name `db` is the compose service. To run the backend on your machine instead, point it to `127.0.0.1` in your hosts file.
+
+## Database
+
+`infra/.db.env`, read by the `db` service: `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` for the superuser, and `APP_DB_NAME`, `APP_DB_USER` and `APP_DB_PASSWORD` for the application. `DATABASE_URL` must match them.
+

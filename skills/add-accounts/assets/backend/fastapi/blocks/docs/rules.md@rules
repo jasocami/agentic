@@ -1,0 +1,6 @@
+## Accounts and data access
+
+- Every query on user data filters by the logged-in user, through the `owner_id` column.
+- `accounts` imports no other app, because every app imports its permission dependencies.
+- Never commit a signing secret. `JWT_SECRET_KEY` has no default.
+

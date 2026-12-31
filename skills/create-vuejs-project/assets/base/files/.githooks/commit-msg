@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+commit_msg_file="$1"
+commit_msg=$(head -n 1 "$commit_msg_file")
+
+pattern="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9_-]+\))?: .{1,72}$"
+
+if ! [[ "$commit_msg" =~ $pattern ]]; then
+  echo "Invalid commit message format."
+  echo "Expected: <type>(optional-scope): <description>"
+  echo "Allowed types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert"
+  echo "Example: feat(auth): add login token endpoint"
+  exit 1
+fi

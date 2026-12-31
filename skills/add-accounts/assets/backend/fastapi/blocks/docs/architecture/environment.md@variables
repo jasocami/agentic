@@ -1,0 +1,13 @@
+## Accounts
+
+Also in `__BACKEND_DIR__/.env`.
+
+| Variable | Meaning |
+| -- | -- |
+| `JWT_SECRET_KEY` | Signs the tokens. Required, with no default. |
+| `JWT_ALGORITHM` | Signing algorithm. Defaults to `HS256`. |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Lifetime of an access token. Defaults to 5. |
+| `REFRESH_TOKEN_EXPIRE_DAYS` | Lifetime of a refresh token. Defaults to 14. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | When both are set, a staff user is created at startup if it does not exist. An existing user with that email is made staff. |
+| `ADMIN_NAME` | First and last name of that user. |
+

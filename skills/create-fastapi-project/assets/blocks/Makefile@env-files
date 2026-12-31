@@ -1,0 +1,1 @@
+compose-flags+=--env-file ./infra/.db.env --env-file ./__BACKEND_DIR__/.env

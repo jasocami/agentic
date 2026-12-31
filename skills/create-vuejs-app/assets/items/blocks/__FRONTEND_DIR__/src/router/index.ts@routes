@@ -1,0 +1,1 @@
+{ path: 'items', name: 'items', component: () => import('@/features/items/views/ItemsView.vue') },
