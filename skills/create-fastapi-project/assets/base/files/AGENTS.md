@@ -23,3 +23,6 @@ Commit format and versioning are in `docs/architecture/git-and-releases.md`.
 
 - Never merge a PR, and never push to `main`, `develop` or any `release/*` branch. Push to a working branch, give the author the PR link, and stop.
 - Do not create tags, releases or version bumps unless the task asks for them.
+- Never credit an AI tool in a commit or pull request: no `Co-Authored-By` line and no "Generated with" line.
+- Commit with the Git identity set for this repository, and do not change global Git settings.
+- Resolve a conflict only on the pull request's own branch.
