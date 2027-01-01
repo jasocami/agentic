@@ -75,7 +75,7 @@ A backend or a frontend on its own works too.
 - A coding agent that supports Agent Skills
 - For the project, feature and database skills: Docker with Compose, Git, Make and Python 3
 
-You don't need Node on your machine. [uv](https://docs.astral.sh/uv/) is only needed to run the backend outside Docker, and `venv-uv` expects the shell helpers from [this gist](https://gist.github.com/jasocami/2939b33dfbcff129692325cb2e292834#file-bashrc_uv) when you do.
+You don't need Node on your machine. [uv](https://docs.astral.sh/uv/) is only needed to run the backend outside Docker, and `venv-uv` expects the shell helpers from [this gist](https://gist.github.com/jasocami/9e39bfe34ad2c3f93baaa920a69cec60#file-uv-centralized-venv-md) when you do.
 
 ## Install
 

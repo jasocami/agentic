@@ -28,7 +28,7 @@ When you need to run `uv` or Python tools on the host outside Docker:
   - **Deactivate:** `uv-deactivate` — deactivates the environment and unsets `UV_PROJECT_ENVIRONMENT`. *(Never use plain `deactivate`, which leaves `UV_PROJECT_ENVIRONMENT` set.)*
 
 > **Note for human developers:** If you are setting up a new machine and do not yet have `uv-venv`, `uv-activate`, and `uv-deactivate` installed in your `~/.bash_aliases` or `~/.bashrc`, you can copy them from:
-> https://gist.github.com/jasocami/2939b33dfbcff129692325cb2e292834#file-bashrc_uv
+> https://gist.github.com/jasocami/9e39bfe34ad2c3f93baaa920a69cec60#file-uv-centralized-venv-md
 
 ### Executing Host `uv` Commands Safely in Subshells
 
